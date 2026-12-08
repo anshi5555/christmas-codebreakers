@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GWC Christmas Codebreakers</title>
+<style>
+:root{--green:#174a35;--red:#a83232;--gold:#e8b84a;--cream:#fffaf0;--ink:#20312a}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(135deg,#f4fbf5,#fff7e8);color:var(--ink);font-family:system-ui,Arial,sans-serif}
+header{background:var(--green);color:white;text-align:center;padding:28px 16px 24px;border-bottom:7px solid var(--gold)}
+header h1{margin:0;font-size:clamp(1.7rem,4vw,2.6rem)} header p{margin:8px 0 0}
+main{max-width:900px;margin:22px auto;padding:0 16px 40px}
+.panel{background:white;border:1px solid #dce8df;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 5px 18px #173d2510}
+h2{color:var(--green);margin-top:0} .mission{background:#fff4d9;border-left:5px solid var(--gold)}
+label{display:block;font-weight:700;margin:10px 0 6px}
+input{width:100%;padding:13px;border:2px solid #cbd9cf;border-radius:10px;font-size:1rem;text-transform:uppercase}
+button{border:0;border-radius:10px;background:var(--red);color:white;font-weight:700;padding:12px 17px;font-size:1rem;cursor:pointer;margin:8px 6px 0 0}
+button.secondary{background:var(--green)} button:focus,input:focus{outline:3px solid #f2cf72;outline-offset:2px}
+.binary{font-family:ui-monospace,Consolas,monospace;font-size:clamp(.92rem,2vw,1.15rem);line-height:2;background:#f0f6f2;padding:15px;border-radius:12px;overflow-wrap:anywhere;letter-spacing:.5px}
+.feedback{min-height:26px;font-weight:700;margin-top:10px} .good{color:#16713b} .bad{color:#a83232}
+.progress{height:12px;background:#e8eee9;border-radius:20px;overflow:hidden} .bar{height:100%;width:0;background:var(--gold);transition:width .2s}
+table{border-collapse:collapse;width:100%;font-family:ui-monospace,Consolas,monospace} td,th{padding:6px;border:1px solid #dce8df;text-align:center} th{background:var(--green);color:white} tr:nth-child(even){background:#f6faf7}
+.small{font-size:.9rem;color:#506157} .hidden{display:none} .score{font-weight:800;color:var(--red);font-size:1.15rem}
+footer{text-align:center;color:#587064;padding:20px}
+@media(min-width:700px){.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
+</style></head>
+<body>
+<header><h1>🎄 GWC Christmas Codebreakers 🎄</h1><p>A North Pole Binary Mission • Decode the messages. Save Christmas!</p></header>
+<main>
+<section class="panel mission">
+<h2>🚨 Your mission</h2>
+<p>Santa's secret messages have been scrambled into binary! Complete each level to help the North Pole get ready for Christmas.</p>
+<p><b>How to play:</b> Each letter is five bits long. Use the alphabet chart to translate each group. A slash ( / ) separates words. Type your answer and check it!</p>
+<p class="small">Team name: <input id="team" placeholder="Enter your team name"></p>
+</section>
+<section class="panel">
+<h2>🔐 Your binary decoder</h2>
+<p class="small">A = 00001, B = 00010, C = 00011 … Z = 11010.</p>
+<table><thead><tr><th>Letter</th><th>Binary</th><th>Letter</th><th>Binary</th></tr></thead><tbody id="alphabet"></tbody></table>
+</section>
+<section class="panel">
+<div class="two"><div><h2>🎁 Mission progress</h2><p id="progressText">0 of 5 levels completed</p><div class="progress"><div class="bar" id="bar"></div></div></div><div><h2>⭐ Team score</h2><p class="score"><span id="score">0</span> points</p><p class="small">Earn points by solving each message.</p></div></div>
+</section>
+<div id="levels"></div>
+<section class="panel hidden" id="finish">
+<h2>🎉 Mission complete!</h2><p>You helped Santa decode every message. The North Pole is ready for Christmas!</p><p class="score">Final score: <span id="finalScore"></span> points</p><button onclick="window.print()" class="secondary">Print team results</button>
+</section>
+<section class="panel">
+<h2>🧠 Quick debrief</h2>
+<p>Why do you think computers use binary (0s and 1s) to represent information?</p>
+<textarea id="reflection" rows="3" style="width:100%;padding:12px;border:2px solid #cbd9cf;border-radius:10px;font:inherit" placeholder="Write your team's idea here..."></textarea>
+<p class="small">Facilitator: ask teams to explain one strategy they used and one thing they learned.</p>
+</section>
+</main><footer>Made for a Girls Who Code holiday meeting • Keep experimenting, keep creating!</footer>
+<script>
+const alphabet={'A':'00001','B':'00010','C':'00011','D':'00100','E':'00101','F':'00110','G':'00111','H':'01000','I':'01001','J':'01010','K':'01011','L':'01100','M':'01101','N':'01110','O':'01111','P':'10000','Q':'10001','R':'10010','S':'10011','T':'10100','U':'10101','V':'10110','W':'10111','X':'11000','Y':'11001','Z':'11010'};
+const puzzles=[{"title": "Level 1: North Pole Alert", "prompt": "Santa's message has been scrambled. What does it say?", "code": "10011 00001 01110 10100 00001 / 01110 00101 00101 00100 10011 / 01000 00101 01100 10000", "answer": "SANTA NEEDS HELP", "points": 100, "hint": "Decode each group of five bits. The slash separates words."}, {"title": "Level 2: Reindeer Rescue", "prompt": "Where are the reindeer waiting?", "code": "10100 01000 00101 / 10011 10100 00001 00010 01100 00101", "answer": "THE STABLE", "points": 150, "hint": "The first three letters spell THE."}, {"title": "Level 3: Elf Workshop", "prompt": "What supply do the elves need more of?", "code": "01101 01111 10010 00101 / 10010 01001 00010 00010 01111 01110 10011", "answer": "MORE RIBBONS", "points": 200, "hint": "The first word has four letters."}, {"title": "Bonus: Tree Topper", "prompt": "Decode this Christmas tree decoration.", "code": "10011 10100 00001 10010", "answer": "STAR", "points": 100, "hint": "It shines at the top of the tree."}, {"title": "Final Level: Christmas Eve", "prompt": "Decode Santa's final instruction to complete the mission!", "code": "00100 00101 01100 01001 10110 00101 10010 / 10100 01000 00101 / 00111 01001 00110 10100 10011", "answer": "DELIVER THE GIFTS", "points": 300, "hint": "It begins with a six-letter verb."}];
+const completed=new Set(); let score=0;
+const alphaRows=[];
+for(let i=0;i<13;i++){let a=String.fromCharCode(65+i),b=String.fromCharCode(78+i);alphaRows.push(`<tr><td>${a}</td><td>${alphabet[a]}</td><td>${b}</td><td>${alphabet[b]}</td></tr>`)}
+document.getElementById('alphabet').innerHTML=alphaRows.join('');
+const levels=document.getElementById('levels');
+puzzles.forEach((p,i)=>{
+ const card=document.createElement('section');card.className='panel';
+ card.innerHTML=`<h2>🎅 ${p.title} <span class="small">• ${p.points} points</span></h2>
+ <p>${p.prompt}</p><div class="binary">${p.code}</div>
+ <label for="answer${i}">Your decoded message</label><input id="answer${i}" autocomplete="off" placeholder="TYPE YOUR ANSWER HERE">
+ <button id="check${i}">Check answer</button><button class="secondary" id="hint${i}">Get a hint</button>
+ <div class="feedback" id="feedback${i}" aria-live="polite"></div>`;
+ levels.appendChild(card);
+ document.getElementById(`check${i}`).addEventListener('click',()=>check(i));
+ document.getElementById(`answer${i}`).addEventListener('keydown',e=>{if(e.key==='Enter')check(i)});
+ document.getElementById(`hint${i}`).addEventListener('click',()=>{document.getElementById(`feedback${i}`).textContent='Hint: '+p.hint;document.getElementById(`feedback${i}`).className='feedback';});
+});
+function check(i){
+ const input=document.getElementById(`answer${i}`).value.trim().toUpperCase().replace(/\s+/g,' ');
+ const feedback=document.getElementById(`feedback${i}`);
+ if(input===puzzles[i].answer){
+   if(!completed.has(i)){completed.add(i);score+=puzzles[i].points;document.getElementById('score').textContent=score;}
+   feedback.textContent=completed.has(i)?'🎉 Correct! Santa thanks your team!':'Correct!';
+   feedback.className='feedback good';
+   document.getElementById(`check${i}`).textContent='Solved ✓';
+   document.getElementById(`check${i}`).disabled=true;
+ }else{feedback.textContent='Not quite! Check each five-bit group and try again.';feedback.className='feedback bad';}
+ updateProgress();
+}
+function updateProgress(){
+ document.getElementById('progressText').textContent=`${completed.size} of ${puzzles.length} levels completed`;
+ document.getElementById('bar').style.width=(completed.size/puzzles.length*100)+'%';
+ if(completed.size===puzzles.length){document.getElementById('finish').classList.remove('hidden');document.getElementById('finalScore').textContent=score;}
+}
+</script></body></html>
